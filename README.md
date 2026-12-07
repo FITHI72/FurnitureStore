@@ -1,4 +1,4 @@
-# FRT — информационная система мебельного салона в ТЦ
+# FurnitureStore — информационная система мебельного салона в ТЦ
 
 Учебная практика РТУ МИРЭА, тема «Розничная торговля мебелью в торговом центре».
 
@@ -21,7 +21,7 @@
 ## Структура репозитория
 
 ```
-FRT/
+FurnitureStore/
 ├── db/                  схема БД и тестовые данные (PostgreSQL)
 │   ├── 01_schema.sql
 │   ├── 02_seed.sql
@@ -40,8 +40,8 @@ FRT/
 Нужен [Docker Desktop](https://www.docker.com/products/docker-desktop/).
 
 ```bash
-git clone https://github.com/FITHI72/FRT.git
-cd FRT
+git clone https://github.com/FITHI72/FurnitureStore.git
+cd FurnitureStore
 docker compose up -d          # PostgreSQL на localhost:5432, БД frt, пользователь/пароль frt/frt
 ```
 
