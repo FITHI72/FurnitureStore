@@ -1,0 +1,29 @@
+# Окружение
+.env
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+
+# Java
+target/
+*.class
+.gradle/
+build/
+
+# Node / фронтенд
+node_modules/
+dist/
+
+# IDE и ОС
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db

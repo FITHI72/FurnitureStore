@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_D3" targetNamespace="http://bpmn.io/schema/bpmn">
+  <bpmn:collaboration id="Collab_D3">
+    <bpmn:participant id="P_Customer" name="Покупатель" />
+    <bpmn:participant id="P_Delivery" name="Служба доставки и сборки" processRef="Process_Delivery" />
+    <bpmn:messageFlow id="Msg_D3_12" name="Доставка" sourceRef="T1" targetRef="P_Customer" />
+    <bpmn:messageFlow id="Msg_D3_13" name="Оплата" sourceRef="P_Customer" targetRef="T3" />
+    <bpmn:messageFlow id="Msg_D3_14" name="Акт приёма-передачи" sourceRef="T4" targetRef="P_Customer" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_Delivery" isExecutable="false">
+    <bpmn:startEvent id="S1" name="Заказ передан в доставку">
+      <bpmn:outgoing>Flow_D3_1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="T1" name="Погрузить и доставить заказ">
+      <bpmn:incoming>Flow_D3_1</bpmn:incoming>
+      <bpmn:outgoing>Flow_D3_2</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="G1" name="Требуется сборка?">
+      <bpmn:incoming>Flow_D3_2</bpmn:incoming>
+      <bpmn:outgoing>Flow_D3_3</bpmn:outgoing>
+      <bpmn:outgoing>Flow_D3_4</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="T2" name="Собрать мебель">
+      <bpmn:incoming>Flow_D3_3</bpmn:incoming>
+      <bpmn:outgoing>Flow_D3_5</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="G2" name="">
+      <bpmn:incoming>Flow_D3_4</bpmn:incoming>
+      <bpmn:incoming>Flow_D3_5</bpmn:incoming>
+      <bpmn:outgoing>Flow_D3_6</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="G3" name="Есть остаток оплаты?">
+      <bpmn:incoming>Flow_D3_6</bpmn:incoming>
+      <bpmn:outgoing>Flow_D3_7</bpmn:outgoing>
+      <bpmn:outgoing>Flow_D3_8</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="T3" name="Принять остаток оплаты">
+      <bpmn:incoming>Flow_D3_7</bpmn:incoming>
+      <bpmn:outgoing>Flow_D3_9</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="G4" name="">
+      <bpmn:incoming>Flow_D3_8</bpmn:incoming>
+      <bpmn:incoming>Flow_D3_9</bpmn:incoming>
+      <bpmn:outgoing>Flow_D3_10</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="T4" name="Подписать акт приёма-передачи">
+      <bpmn:incoming>Flow_D3_10</bpmn:incoming>
+      <bpmn:outgoing>Flow_D3_11</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="E1" name="Заказ доставлен">
+      <bpmn:incoming>Flow_D3_11</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_D3_1" sourceRef="S1" targetRef="T1" />
+    <bpmn:sequenceFlow id="Flow_D3_2" sourceRef="T1" targetRef="G1" />
+    <bpmn:sequenceFlow id="Flow_D3_3" name="Да" sourceRef="G1" targetRef="T2" />
+    <bpmn:sequenceFlow id="Flow_D3_4" name="Нет" sourceRef="G1" targetRef="G2" />
+    <bpmn:sequenceFlow id="Flow_D3_5" sourceRef="T2" targetRef="G2" />
+    <bpmn:sequenceFlow id="Flow_D3_6" sourceRef="G2" targetRef="G3" />
+    <bpmn:sequenceFlow id="Flow_D3_7" name="Да" sourceRef="G3" targetRef="T3" />
+    <bpmn:sequenceFlow id="Flow_D3_8" name="Нет" sourceRef="G3" targetRef="G4" />
+    <bpmn:sequenceFlow id="Flow_D3_9" sourceRef="T3" targetRef="G4" />
+    <bpmn:sequenceFlow id="Flow_D3_10" sourceRef="G4" targetRef="T4" />
+    <bpmn:sequenceFlow id="Flow_D3_11" sourceRef="T4" targetRef="E1" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_D3" name="3. Доставить и собрать мебель">
+    <bpmndi:BPMNPlane id="BPMNPlane_D3" bpmnElement="Collab_D3">
+      <bpmndi:BPMNShape id="P_Customer_di" bpmnElement="P_Customer" isHorizontal="true"><dc:Bounds x="0" y="0" width="1260" height="60" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P_Delivery_di" bpmnElement="P_Delivery" isHorizontal="true"><dc:Bounds x="0" y="100" width="1260" height="240" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S1_di" bpmnElement="S1"><dc:Bounds x="72" y="162" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="35" y="204" width="110" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T1_di" bpmnElement="T1"><dc:Bounds x="160" y="140" width="120" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G1_di" bpmnElement="G1" isMarkerVisible="true"><dc:Bounds x="335" y="155" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="300" y="121" width="120" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T2_di" bpmnElement="T2"><dc:Bounds x="420" y="245" width="120" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G2_di" bpmnElement="G2" isMarkerVisible="true"><dc:Bounds x="575" y="155" width="50" height="50" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G3_di" bpmnElement="G3" isMarkerVisible="true"><dc:Bounds x="685" y="155" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="650" y="121" width="120" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T3_di" bpmnElement="T3"><dc:Bounds x="770" y="245" width="120" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G4_di" bpmnElement="G4" isMarkerVisible="true"><dc:Bounds x="925" y="155" width="50" height="50" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T4_di" bpmnElement="T4"><dc:Bounds x="1020" y="140" width="120" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="E1_di" bpmnElement="E1"><dc:Bounds x="1182" y="162" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="1145" y="204" width="110" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_D3_1_di" bpmnElement="Flow_D3_1">
+        <di:waypoint x="108" y="180" />
+        <di:waypoint x="160" y="180" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_D3_2_di" bpmnElement="Flow_D3_2">
+        <di:waypoint x="280" y="180" />
+        <di:waypoint x="335" y="180" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_D3_3_di" bpmnElement="Flow_D3_3">
+        <di:waypoint x="360" y="205" />
+        <di:waypoint x="360" y="285" />
+        <di:waypoint x="420" y="285" />
+        <bpmndi:BPMNLabel><dc:Bounds x="366" y="220" width="30" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_D3_4_di" bpmnElement="Flow_D3_4">
+        <di:waypoint x="385" y="180" />
+        <di:waypoint x="575" y="180" />
+        <bpmndi:BPMNLabel><dc:Bounds x="390" y="160" width="30" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_D3_5_di" bpmnElement="Flow_D3_5">
+        <di:waypoint x="540" y="285" />
+        <di:waypoint x="600" y="285" />
+        <di:waypoint x="600" y="205" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_D3_6_di" bpmnElement="Flow_D3_6">
+        <di:waypoint x="625" y="180" />
+        <di:waypoint x="685" y="180" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_D3_7_di" bpmnElement="Flow_D3_7">
+        <di:waypoint x="710" y="205" />
+        <di:waypoint x="710" y="285" />
+        <di:waypoint x="770" y="285" />
+        <bpmndi:BPMNLabel><dc:Bounds x="716" y="220" width="30" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_D3_8_di" bpmnElement="Flow_D3_8">
+        <di:waypoint x="735" y="180" />
+        <di:waypoint x="925" y="180" />
+        <bpmndi:BPMNLabel><dc:Bounds x="740" y="160" width="30" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_D3_9_di" bpmnElement="Flow_D3_9">
+        <di:waypoint x="890" y="285" />
+        <di:waypoint x="950" y="285" />
+        <di:waypoint x="950" y="205" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_D3_10_di" bpmnElement="Flow_D3_10">
+        <di:waypoint x="975" y="180" />
+        <di:waypoint x="1020" y="180" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_D3_11_di" bpmnElement="Flow_D3_11">
+        <di:waypoint x="1140" y="180" />
+        <di:waypoint x="1182" y="180" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Msg_D3_12_di" bpmnElement="Msg_D3_12">
+        <di:waypoint x="220" y="140" />
+        <di:waypoint x="220" y="60" />
+        <bpmndi:BPMNLabel><dc:Bounds x="226" y="70" width="56" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Msg_D3_13_di" bpmnElement="Msg_D3_13">
+        <di:waypoint x="830" y="60" />
+        <di:waypoint x="830" y="245" />
+        <bpmndi:BPMNLabel><dc:Bounds x="836" y="70" width="42" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Msg_D3_14_di" bpmnElement="Msg_D3_14">
+        <di:waypoint x="1080" y="140" />
+        <di:waypoint x="1080" y="60" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1086" y="70" width="133" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
