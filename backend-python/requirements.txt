@@ -1,0 +1,9 @@
+flask==3.1.*
+psycopg[binary]==3.3.*
+pyjwt==2.*
+python-dotenv==1.*
+
+# разработка и тесты
+pytest==8.*
+pytest-cov==6.*
+flake8==7.*
