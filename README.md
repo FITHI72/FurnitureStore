@@ -30,7 +30,7 @@ FurnitureStore/
 │   ├── bpmn/            модели бизнес-процесса (BPMN 2.0, импортируются в Штормбпмн)
 │   ├── database.md      описание БД, бизнес-правила, ER-диаграмма
 │   └── api.md           контракт REST API (общий для обоих бэкендов)
-├── backend-python/      процедурная реализация (в разработке)
+├── backend-python/      процедурная реализация (Python, Flask)
 ├── backend-java/        объектно-ориентированная реализация (в разработке)
 ├── frontend/            интерфейс планшета и кассы (в разработке)
 └── docker-compose.yml   PostgreSQL в Docker
@@ -62,6 +62,10 @@ docker exec -it frt-db psql -U frt -d frt -c "SELECT count(*) FROM product;"
 | `consultant1`, `consultant2` | консультант (планшет) |
 | `cashier1`, `cashier2` | кассир |
 | `admin` | администратор |
+
+## Запуск серверов
+
+* Python: см. [backend-python/README.md](backend-python/README.md) — `python run.py`, порт 8000.
 
 ## Документация
 
