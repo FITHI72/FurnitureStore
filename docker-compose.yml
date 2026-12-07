@@ -1,0 +1,28 @@
+# База данных проекта FRT.
+# Запуск:   docker compose up -d
+# Сброс:    docker compose down -v && docker compose up -d   (пересоздаёт БД из db/*.sql)
+services:
+  db:
+    image: postgres:16
+    container_name: frt-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-frt}
+      POSTGRES_USER: ${DB_USER:-frt}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-frt}
+      TZ: Europe/Moscow
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      # Скрипты из db/ выполняются по алфавиту при ПЕРВОМ создании тома
+      - ./db/01_schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ./db/02_seed.sql:/docker-entrypoint-initdb.d/02_seed.sql:ro
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-frt} -d ${DB_NAME:-frt}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata:

@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_D2" targetNamespace="http://bpmn.io/schema/bpmn">
+  <bpmn:collaboration id="Collab_D2">
+    <bpmn:participant id="P_Warehouse" name="Склад" processRef="Process_Warehouse" />
+    <bpmn:participant id="P_Supplier" name="Поставщик" />
+    <bpmn:messageFlow id="Msg_D2_9" name="Поставка товара" sourceRef="P_Supplier" targetRef="E1" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_Warehouse" isExecutable="false">
+    <bpmn:startEvent id="S1" name="Получена заявка на отгрузку">
+      <bpmn:outgoing>Flow_D2_1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:exclusiveGateway id="G1" name="Все товары на складе?">
+      <bpmn:incoming>Flow_D2_1</bpmn:incoming>
+      <bpmn:outgoing>Flow_D2_2</bpmn:outgoing>
+      <bpmn:outgoing>Flow_D2_3</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:intermediateCatchEvent id="E1" name="Поставка от поставщика">
+      <bpmn:incoming>Flow_D2_2</bpmn:incoming>
+      <bpmn:outgoing>Flow_D2_4</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MED_E1" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:userTask id="T1" name="Принять и оприходовать товар">
+      <bpmn:incoming>Flow_D2_4</bpmn:incoming>
+      <bpmn:outgoing>Flow_D2_5</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="G2" name="">
+      <bpmn:incoming>Flow_D2_3</bpmn:incoming>
+      <bpmn:incoming>Flow_D2_5</bpmn:incoming>
+      <bpmn:outgoing>Flow_D2_6</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="T2" name="Скомплектовать и упаковать заказ">
+      <bpmn:incoming>Flow_D2_6</bpmn:incoming>
+      <bpmn:outgoing>Flow_D2_7</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:userTask id="T3" name="Отметить отгрузку в системе">
+      <bpmn:incoming>Flow_D2_7</bpmn:incoming>
+      <bpmn:outgoing>Flow_D2_8</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="E2" name="Заказ отгружен">
+      <bpmn:incoming>Flow_D2_8</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_D2_1" sourceRef="S1" targetRef="G1" />
+    <bpmn:sequenceFlow id="Flow_D2_2" name="Нет" sourceRef="G1" targetRef="E1" />
+    <bpmn:sequenceFlow id="Flow_D2_3" name="Да" sourceRef="G1" targetRef="G2" />
+    <bpmn:sequenceFlow id="Flow_D2_4" sourceRef="E1" targetRef="T1" />
+    <bpmn:sequenceFlow id="Flow_D2_5" sourceRef="T1" targetRef="G2" />
+    <bpmn:sequenceFlow id="Flow_D2_6" sourceRef="G2" targetRef="T2" />
+    <bpmn:sequenceFlow id="Flow_D2_7" sourceRef="T2" targetRef="T3" />
+    <bpmn:sequenceFlow id="Flow_D2_8" sourceRef="T3" targetRef="E2" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_D2" name="2. Исполнить заказ на складе">
+    <bpmndi:BPMNPlane id="BPMNPlane_D2" bpmnElement="Collab_D2">
+      <bpmndi:BPMNShape id="P_Warehouse_di" bpmnElement="P_Warehouse" isHorizontal="true"><dc:Bounds x="0" y="0" width="1050" height="230" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="P_Supplier_di" bpmnElement="P_Supplier" isHorizontal="true"><dc:Bounds x="0" y="280" width="1050" height="60" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S1_di" bpmnElement="S1"><dc:Bounds x="72" y="62" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="35" y="104" width="110" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G1_di" bpmnElement="G1" isMarkerVisible="true"><dc:Bounds x="175" y="55" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="140" y="21" width="120" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="E1_di" bpmnElement="E1"><dc:Bounds x="282" y="157" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="196" y="196" width="90" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T1_di" bpmnElement="T1"><dc:Bounds x="370" y="135" width="120" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G2_di" bpmnElement="G2" isMarkerVisible="true"><dc:Bounds x="545" y="55" width="50" height="50" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T2_di" bpmnElement="T2"><dc:Bounds x="640" y="40" width="120" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T3_di" bpmnElement="T3"><dc:Bounds x="800" y="40" width="120" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="E2_di" bpmnElement="E2"><dc:Bounds x="962" y="62" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="925" y="104" width="110" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_D2_1_di" bpmnElement="Flow_D2_1">
+        <di:waypoint x="108" y="80" />
+        <di:waypoint x="175" y="80" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_D2_2_di" bpmnElement="Flow_D2_2">
+        <di:waypoint x="200" y="105" />
+        <di:waypoint x="200" y="175" />
+        <di:waypoint x="282" y="175" />
+        <bpmndi:BPMNLabel><dc:Bounds x="206" y="120" width="30" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_D2_3_di" bpmnElement="Flow_D2_3">
+        <di:waypoint x="225" y="80" />
+        <di:waypoint x="545" y="80" />
+        <bpmndi:BPMNLabel><dc:Bounds x="232" y="60" width="30" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_D2_4_di" bpmnElement="Flow_D2_4">
+        <di:waypoint x="318" y="175" />
+        <di:waypoint x="370" y="175" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_D2_5_di" bpmnElement="Flow_D2_5">
+        <di:waypoint x="490" y="175" />
+        <di:waypoint x="570" y="175" />
+        <di:waypoint x="570" y="105" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_D2_6_di" bpmnElement="Flow_D2_6">
+        <di:waypoint x="595" y="80" />
+        <di:waypoint x="640" y="80" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_D2_7_di" bpmnElement="Flow_D2_7">
+        <di:waypoint x="760" y="80" />
+        <di:waypoint x="800" y="80" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_D2_8_di" bpmnElement="Flow_D2_8">
+        <di:waypoint x="920" y="80" />
+        <di:waypoint x="962" y="80" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Msg_D2_9_di" bpmnElement="Msg_D2_9">
+        <di:waypoint x="300" y="280" />
+        <di:waypoint x="300" y="193" />
+        <bpmndi:BPMNLabel><dc:Bounds x="306" y="250" width="105" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
