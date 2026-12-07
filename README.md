@@ -28,7 +28,8 @@ FurnitureStore/
 │   └── tools/generate_seed.py
 ├── docs/
 │   ├── bpmn/            модели бизнес-процесса (BPMN 2.0, импортируются в Штормбпмн)
-│   └── database.md      описание БД, бизнес-правила, ER-диаграмма
+│   ├── database.md      описание БД, бизнес-правила, ER-диаграмма
+│   └── api.md           контракт REST API (общий для обоих бэкендов)
 ├── backend-python/      процедурная реализация (в разработке)
 ├── backend-java/        объектно-ориентированная реализация (в разработке)
 ├── frontend/            интерфейс планшета и кассы (в разработке)
@@ -66,6 +67,7 @@ docker exec -it frt-db psql -U frt -d frt -c "SELECT count(*) FROM product;"
 
 * [Модели бизнес-процесса (BPMN)](docs/bpmn/)
 * [База данных: таблицы, правила расчёта, ER-диаграмма](docs/database.md)
+* [Контракт REST API](docs/api.md)
 
 ## Порядок работы
 
