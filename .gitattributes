@@ -1,0 +1,4 @@
+# Скрипты запуска: на Windows — CRLF, на macOS/Linux — LF
+*.cmd text eol=crlf
+mvnw text eol=lf
+*.sh text eol=lf
