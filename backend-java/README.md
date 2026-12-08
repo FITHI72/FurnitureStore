@@ -80,8 +80,8 @@ cd backend-java
 .\mvnw.cmd verify                   # тесты + отчёт о покрытии + проверка стиля Checkstyle
 ```
 
-* 79 тестов: 68 модульных (JUnit 5, без базы) и 11 интеграционных сценариев API (MockMvc) на базе
+* 80 тестов: 68 модульных (JUnit 5, без базы) и 12 интеграционных сценариев API (MockMvc) на базе
   `frt_test_java`, которая пересоздаётся из `db/*.sql` при каждом запуске. Если PostgreSQL не запущен,
   интеграционные тесты пропускаются.
-* Покрытие кода (JaCoCo): 94,7 % строк, отчёт — `target/site/jacoco/index.html`.
+* Покрытие кода (JaCoCo): 95,1 % строк, отчёт — `target/site/jacoco/index.html`.
 * Стиль (Checkstyle, правила — `checkstyle.xml`): 0 замечаний.

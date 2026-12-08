@@ -55,6 +55,19 @@ public class DeliveryService {
         return LocalDate.now().plusDays(DeliveryPlanner.MIN_LEAD_DAYS);
     }
 
+    /** Не раньше чем через 2 дня и не раньше следующего дня после ожидаемой поставки недостающего товара. */
+    public LocalDate earliestFor(long orderId) {
+        LocalDate earliest = earliestDate();
+        java.sql.Date supply = jdbc.queryForObject("""
+                SELECT MAX(expected_date) FROM supply_request
+                WHERE order_id = :id AND status IN ('created', 'sent')
+                """, Map.of("id", orderId), java.sql.Date.class);
+        if (supply != null && supply.toLocalDate().plusDays(1).isAfter(earliest)) {
+            earliest = supply.toLocalDate().plusDays(1);
+        }
+        return earliest;
+    }
+
     /** Заказ с доставкой, которую ещё можно планировать. */
     private void checkOrder(long orderId) {
         String status = jdbc.queryForList("SELECT status FROM orders WHERE id = :id", Map.of("id", orderId),
@@ -103,7 +116,8 @@ public class DeliveryService {
 
     public Map<String, Object> slots(long orderId, LocalDate from) {
         checkOrder(orderId);
-        LocalDate start = from == null || from.isBefore(earliestDate()) ? earliestDate() : from;
+        LocalDate earliest = earliestFor(orderId);
+        LocalDate start = from == null || from.isBefore(earliest) ? earliest : from;
         BigDecimal volume = orderVolume(orderId);
         Map<LoadKey, CrewLoad> load = loads(start, start.plusDays(DeliveryPlanner.MAX_SEARCH_DAYS), orderId);
         Map<String, Object> result = new LinkedHashMap<>();
@@ -116,14 +130,15 @@ public class DeliveryService {
     public Map<String, Object> schedule(long orderId, LocalDate date) {
         checkOrder(orderId);
         BigDecimal volume = orderVolume(orderId);
+        LocalDate earliest = earliestFor(orderId);
         DeliverySlot slot;
         if (date != null) {
-            if (date.isBefore(earliestDate())) {
-                throw new ValidationException("Доставка возможна не раньше " + earliestDate());
+            if (date.isBefore(earliest)) {
+                throw new ValidationException("Доставка возможна не раньше " + earliest);
             }
             slot = planner.crewForDate(volume, date, crews(), loads(date, date, orderId)).orElse(null);
         } else {
-            LocalDate start = earliestDate();
+            LocalDate start = earliest;
             Map<LoadKey, CrewLoad> load = loads(start, start.plusDays(DeliveryPlanner.MAX_SEARCH_DAYS), orderId);
             slot = planner.findSlots(volume, start, crews(), load, 1, DeliveryPlanner.MAX_SEARCH_DAYS).stream()
                     .findFirst().orElse(null);

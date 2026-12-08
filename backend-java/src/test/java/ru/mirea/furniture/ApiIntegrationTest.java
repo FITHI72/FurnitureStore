@@ -312,6 +312,26 @@ class ApiIntegrationTest {
                 .isEqualTo("shipped");
     }
 
+    @Test
+    void deliveryWaitsForSupply() throws Exception {
+        String cashier = login("cashier1");
+        long productId = -1;
+        for (JsonNode s : get("/stock?low=true", cashier).body()) {
+            if (s.get("available").asInt() == 0) {
+                productId = s.get("product_id").asLong();
+            }
+        }
+        long customerId = newCustomer(cashier, "+7 901 666-77-88");
+        JsonNode order = post("/orders", cashier, Map.of("customer_id", customerId, "items", items(productId, 1),
+                "delivery", Map.of("address", "г. Москва, ул. Тестовая, д. 2", "zone_id", 1))).body();
+        LocalDate expected = LocalDate.parse(order.at("/supply_requests/0/expected_date").asText());
+        long orderId = order.get("id").asLong();
+        JsonNode slots = get("/delivery/slots?order_id=" + orderId, cashier).body();
+        assertThat(LocalDate.parse(slots.at("/slots/0/date").asText())).isEqualTo(expected.plusDays(1));
+        assertThat(post("/orders/" + orderId + "/delivery/schedule", cashier,
+                Map.of("date", expected.minusDays(1).toString())).status()).isEqualTo(400);
+    }
+
     // ------------------------------------------------------------------ проверки ввода
 
     @Test
