@@ -29,9 +29,10 @@ FurnitureStore/
 ├── docs/
 │   ├── bpmn/            модели бизнес-процесса (BPMN 2.0, импортируются в Штормбпмн)
 │   ├── database.md      описание БД, бизнес-правила, ER-диаграмма
-│   └── api.md           контракт REST API (общий для обоих бэкендов)
+│   ├── api.md           контракт REST API (общий для обоих бэкендов)
+│   └── comparison.md    сопоставление Python- и Java-реализаций
 ├── backend-python/      процедурная реализация (Python, Flask)
-├── backend-java/        объектно-ориентированная реализация (в разработке)
+├── backend-java/        объектно-ориентированная реализация (Java, Spring Boot)
 ├── frontend/            интерфейс планшета и кассы (в разработке)
 └── docker-compose.yml   PostgreSQL в Docker
 ```
@@ -66,12 +67,14 @@ docker exec -it frt-db psql -U frt -d frt -c "SELECT count(*) FROM product;"
 ## Запуск серверов
 
 * Python: см. [backend-python/README.md](backend-python/README.md) — `python run.py`, порт 8000.
+* Java: см. [backend-java/README.md](backend-java/README.md) — `.\mvnw.cmd spring-boot:run`, порт 8080.
 
 ## Документация
 
 * [Модели бизнес-процесса (BPMN)](docs/bpmn/)
 * [База данных: таблицы, правила расчёта, ER-диаграмма](docs/database.md)
 * [Контракт REST API](docs/api.md)
+* [Сопоставление процедурной и ООП-реализаций](docs/comparison.md)
 
 ## Порядок работы
 

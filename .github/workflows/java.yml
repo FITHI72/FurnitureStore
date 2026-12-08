@@ -1,0 +1,34 @@
+name: backend-java
+
+on:
+  push:
+    branches: [main]
+    paths: ["backend-java/**", "db/**", ".github/workflows/java.yml"]
+  pull_request:
+    paths: ["backend-java/**", "db/**", ".github/workflows/java.yml"]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: frt
+          POSTGRES_USER: frt
+          POSTGRES_PASSWORD: frt
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U frt" --health-interval 5s --health-timeout 3s --health-retries 10
+    defaults:
+      run:
+        working-directory: backend-java
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - name: Тесты, покрытие и Checkstyle
+        run: ./mvnw -B verify

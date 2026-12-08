@@ -1,0 +1,26 @@
+# Настройки берутся из переменных окружения или из файла .env в корне репозитория
+spring:
+  config:
+    import: optional:file:../.env[.properties]
+  application:
+    name: furniture-store
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:frt}
+    username: ${DB_USER:frt}
+    password: ${DB_PASSWORD:frt}
+  jackson:
+    property-naming-strategy: SNAKE_CASE
+    serialization:
+      write-dates-as-timestamps: false
+  mvc:
+    problemdetails:
+      enabled: false
+
+server:
+  port: 8080
+  error:
+    include-message: never
+
+app:
+  jwt-secret: ${JWT_SECRET:dev-secret-change-me-at-least-32-bytes!}
+  token-hours: ${TOKEN_HOURS:12}
