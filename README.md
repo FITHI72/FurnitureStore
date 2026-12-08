@@ -33,7 +33,7 @@ FurnitureStore/
 │   └── comparison.md    сопоставление Python- и Java-реализаций
 ├── backend-python/      процедурная реализация (Python, Flask)
 ├── backend-java/        объектно-ориентированная реализация (Java, Spring Boot)
-├── frontend/            интерфейс планшета и кассы (в разработке)
+├── frontend/            интерфейс планшета и кассы (React + Vite)
 └── docker-compose.yml   PostgreSQL в Docker
 ```
 
@@ -68,6 +68,18 @@ docker exec -it frt-db psql -U frt -d frt -c "SELECT count(*) FROM product;"
 
 * Python: см. [backend-python/README.md](backend-python/README.md) — `python run.py`, порт 8000.
 * Java: см. [backend-java/README.md](backend-java/README.md) — `.\mvnw.cmd spring-boot:run`, порт 8080.
+* Интерфейс: см. [frontend/README.md](frontend/README.md) — `npm install`, затем `npm run dev`,
+  откройте http://localhost:5173. Сервер (Python или Java) выбирается переключателем в шапке.
+
+## Как это выглядит
+
+| Планшет консультанта | Касса |
+|---|---|
+| ![Каталог с фильтром по нише](docs/screenshots/03_niche.png) | ![Оформление заказа](docs/screenshots/11_checkout_filled.png) |
+| ![Карточка товара с чертежом](docs/screenshots/04_sheet.png) | ![Выбор даты доставки](docs/screenshots/13_slots.png) |
+| ![Номер подборки для кассы](docs/screenshots/06_code.png) | ![Карточка заказа](docs/screenshots/16_order_detail.png) |
+
+Остальные экраны — в [docs/screenshots](docs/screenshots/).
 
 ## Документация
 
