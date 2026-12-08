@@ -71,6 +71,16 @@ docker exec -it frt-db psql -U frt -d frt -c "SELECT count(*) FROM product;"
 * Интерфейс: см. [frontend/README.md](frontend/README.md) — `npm install`, затем `npm run dev`,
   откройте http://localhost:5173. Сервер (Python или Java) выбирается переключателем в шапке.
 
+## Как это выглядит
+
+| Планшет консультанта | Касса |
+|---|---|
+| ![Каталог с фильтром по нише](docs/screenshots/03_niche.png) | ![Оформление заказа](docs/screenshots/11_checkout_filled.png) |
+| ![Карточка товара с чертежом](docs/screenshots/04_sheet.png) | ![Выбор даты доставки](docs/screenshots/13_slots.png) |
+| ![Номер подборки для кассы](docs/screenshots/06_code.png) | ![Карточка заказа](docs/screenshots/16_order_detail.png) |
+
+Остальные экраны — в [docs/screenshots](docs/screenshots/).
+
 ## Документация
 
 * [Модели бизнес-процесса (BPMN)](docs/bpmn/)
