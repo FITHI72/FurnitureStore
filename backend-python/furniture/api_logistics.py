@@ -33,6 +33,18 @@ def earliest_delivery_date():
     return date.today() + timedelta(days=planner.MIN_LEAD_DAYS)
 
 
+def earliest_for_order(order_id):
+    """Не раньше чем через 2 дня и не раньше следующего дня после ожидаемой поставки недостающего товара."""
+    earliest = earliest_delivery_date()
+    supply = fetch_one("""
+        SELECT MAX(expected_date) AS expected FROM supply_request
+        WHERE order_id = %s AND status IN ('created', 'sent')
+    """, (order_id,))["expected"]
+    if supply is not None:
+        earliest = max(earliest, supply + timedelta(days=1))
+    return earliest
+
+
 def delivery_order(order_id):
     """Заказ с доставкой, которую ещё можно планировать."""
     order = load_order_row(order_id)
@@ -50,7 +62,8 @@ def slots():
     if order_id is None:
         bad_request("Укажите order_id")
     delivery_order(order_id)
-    start = max(arg_date("from", earliest_delivery_date()), earliest_delivery_date())
+    earliest = earliest_for_order(order_id)
+    start = max(arg_date("from", earliest), earliest)
     volume = planner.order_volume(order_lines(order_id))
     load = load_delivery_load(start, start + timedelta(days=planner.MAX_SEARCH_DAYS), exclude_order_id=order_id)
     return respond({"volume_m3": volume, "slots": planner.find_slots(volume, start, load_crews(), load)})
@@ -62,14 +75,15 @@ def schedule(order_id):
     delivery_order(order_id)
     data = json_body() if request.data else {}
     volume = planner.order_volume(order_lines(order_id))
+    earliest = earliest_for_order(order_id)
     if data.get("date"):
         day = parse_date(data["date"], "date")
-        if day < earliest_delivery_date():
-            bad_request(f"Доставка возможна не раньше {earliest_delivery_date().isoformat()}")
+        if day < earliest:
+            bad_request(f"Доставка возможна не раньше {earliest.isoformat()}")
         slot = planner.crew_for_date(volume, day, load_crews(),
                                      load_delivery_load(day, day, exclude_order_id=order_id))
     else:
-        start = earliest_delivery_date()
+        start = earliest
         load = load_delivery_load(start, start + timedelta(days=planner.MAX_SEARCH_DAYS), exclude_order_id=order_id)
         found = planner.find_slots(volume, start, load_crews(), load, count=1)
         slot = found[0] if found else None

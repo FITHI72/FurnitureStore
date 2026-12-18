@@ -182,6 +182,22 @@ def test_order_waits_for_supply(client, auth):
     assert client.post(f"/api/orders/{order['id']}/ship", headers=cashier).json["status"] == "shipped"
 
 
+def test_delivery_waits_for_supply(client, auth):
+    cashier = auth("cashier1")
+    absent = [s["product_id"] for s in client.get("/api/stock?low=true", headers=cashier).json if s["available"] == 0]
+    product_id = absent[-1]
+    customer_id = new_customer(client, cashier, "+7 900 666-77-88")
+    order = client.post("/api/orders", headers=cashier, json={
+        "customer_id": customer_id, "items": [{"product_id": product_id, "quantity": 1}],
+        "delivery": {"address": "г. Москва, ул. Тестовая, д. 2", "zone_id": 1}}).json
+    expected = date.fromisoformat(order["supply_requests"][0]["expected_date"])
+    slots = client.get(f"/api/delivery/slots?order_id={order['id']}", headers=cashier).json["slots"]
+    assert date.fromisoformat(slots[0]["date"]) == expected + timedelta(days=1)
+    too_early = client.post(f"/api/orders/{order['id']}/delivery/schedule", headers=cashier,
+                            json={"date": (expected - timedelta(days=1)).isoformat()})
+    assert too_early.status_code == 400
+
+
 # ====================================================================== проверки ввода
 
 def test_payment_validation(client, auth):

@@ -41,7 +41,7 @@ python run.py                     # http://localhost:8000/api
 ## Тесты и качество кода
 
 ```bash
-pytest                            # 89 тестов: алгоритмы + сценарии API на тестовой БД frt_test
+pytest                            # 90 тестов: алгоритмы + сценарии API на тестовой БД frt_test
 pytest --cov=furniture            # покрытие кода тестами (сейчас 96 %)
 flake8                            # проверка стиля PEP 8
 ```
